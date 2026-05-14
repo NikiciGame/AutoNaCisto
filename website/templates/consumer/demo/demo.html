@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% set no_container = true %}
+{% block title %}AutoNaČisto - zákaznické demo{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/consumer/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/consumer/demo.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set consumer_nav_cta_label = "Chci vědět o spuštění" %}
+{% set consumer_nav_cta_href = "#customer-interest" %}
+{% include "navbars/consumer-navbar.html" %}
+
+<main class="demo-page">
+    <section class="result" id="result">
+
+    </section>
+    <div class="input">
+
+    </div>
+</main>
+
+<script src="{{ url_for('static', filename='javascripts/demo.js') }}"></script>
+{% endblock %}

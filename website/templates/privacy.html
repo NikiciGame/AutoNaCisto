@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% set no_container = true %}
+{% block title %}Zásady ochrany osobních údajů - AutoNaČisto{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/consumer/styles.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set consumer_nav_cta_label = "Zpět na demo" %}
+{% set consumer_nav_cta_href = url_for('routes.demo') %}
+{% include "navbars/consumer-navbar.html" %}
+
+<main class="about-page">
+    <section class="about-hero">
+        <p class="eyebrow">Ochrana osobních údajů</p>
+        <h1>Zásady ochrany osobních údajů pro pilot AutoNaČisto.</h1>
+        <p>
+            Tato stránka vysvětluje, jaké údaje v pilotní verzi AutoNaČisto sbíráme,
+            proč je používáme a jak můžete požádat o jejich smazání nebo odvolat souhlas.
+        </p>
+    </section>
+
+    <section class="about-story">
+        <article class="about-panel about-panel--story">
+            <p class="eyebrow">Správce údajů</p>
+            <h2>Kdo údaje zpracovává</h2>
+            <p>
+                Správcem osobních údajů je Nikolas Czerný, autor projektu AutoNaČisto.
+                Kontaktní e-mail pro dotazy, odvolání souhlasu nebo žádost o smazání údajů:
+                <a href="mailto:autonacisto.nikolas@gmail.com">autonacisto.nikolas@gmail.com</a>.
+            </p>
+
+            <h2>Jaké údaje sbíráme</h2>
+            <p>
+                Podle vyplněného formuláře můžeme zpracovávat e-mail, telefon, jméno,
+                město nebo oblast, název firmy, poznámku k poptávce, preferovaný termín,
+                zvolenou službu a základní informace o problému s autem.
+            </p>
+
+            <h2>Proč údaje používáme</h2>
+            <p>
+                Údaje používáme pouze k ověření zájmu o pilot AutoNaČisto, ke kontaktování
+                zájemců o spuštění služby, ke zpracování nezávazné poptávky a k vyhodnocení,
+                zda má projekt smysl pro zákazníky a firmy.
+            </p>
+
+            <h2>Právní základ</h2>
+            <p>
+                Údaje zpracováváme na základě vašeho souhlasu. Souhlas dáváte aktivně
+                zaškrtnutím checkboxu ve formuláři. Souhlas můžete kdykoliv odvolat
+                e-mailem na <a href="mailto:autonacisto.nikolas@gmail.com">autonacisto.nikolas@gmail.com</a>.
+            </p>
+
+            <h2>Jak dlouho údaje uchováváme</h2>
+            <p>
+                Údaje uchováme nejdéle 12 měsíců od jejich odeslání, nebo kratší dobu,
+                pokud požádáte o jejich smazání či odvoláte souhlas.
+            </p>
+
+            <h2>Kde jsou web a databáze provozované</h2>
+            <p>
+                Web a databáze AutoNaČisto mohou být v pilotní verzi provozované u externího
+                poskytovatele hostingu, databázových nebo cloudových služeb. Takový poskytovatel
+                může technicky zpracovávat uložené údaje jako zpracovatel pouze za účelem provozu
+                webu, databáze, zabezpečení a zálohování.
+            </p>
+            <p>
+                Konkrétní poskytovatel hostingu, umístění serverů a případné předávání mimo EU/EHP
+                budou doplněné před veřejným spuštěním nebo před širším sběrem reálných kontaktů.
+                Pokud by docházelo k předávání údajů mimo EU/EHP, bude to uvedeno zde včetně
+                odpovídajících záruk podle GDPR.
+            </p>
+        </article>
+
+        <aside class="about-panel about-panel--status">
+            <p class="eyebrow">Vaše práva</p>
+            <h2>Co můžete požadovat</h2>
+            <ul>
+                <li>Požádat o přístup k údajům, které o vás evidujeme.</li>
+                <li>Požádat o opravu nepřesných údajů.</li>
+                <li>Požádat o smazání údajů nebo omezení zpracování.</li>
+                <li>Odvolat souhlas se zpracováním údajů.</li>
+                <li>Podat stížnost u Úřadu pro ochranu osobních údajů.</li>
+            </ul>
+        </aside>
+    </section>
+
+    <section class="about-cta">
+        <div>
+            <p class="eyebrow">Předávání údajů</p>
+            <h2>Údaje neprodáváme a nepoužíváme je pro cizí marketing.</h2>
+            <p>
+                V pilotní fázi mohou být údaje použity k ručnímu kontaktování zákazníka
+                nebo firmy. Pokud by bylo potřeba předat poptávku konkrétní firmě, děje se
+                to pouze za účelem ověření termínu nebo zájmu o službu.
+            </p>
+        </div>
+        <div class="hero__actions">
+            <a class="btn btn--primary" href="mailto:autonacisto.nikolas@gmail.com">Kontaktovat AutoNaČisto</a>
+            <a class="btn btn--ghost" href="{{ url_for('about_project') }}">O projektu</a>
+        </div>
+    </section>
+</main>
+
+{% include "partials/site-footer.html" %}
+{% endblock %}

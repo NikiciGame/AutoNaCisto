@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set no_container = true %}
+{% block title %}Díky - AutoNaČisto{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/consumer/styles.css') }}">
+{% endblock %}
+
+{% block content %}
+{% include "navbars/consumer-navbar.html" %}
+
+<main class="pilot-thanks-page">
+    <section class="pilot-thanks-card">
+        <p class="eyebrow">Zájem uložen</p>
+        <h1>Díky, dáme vám vědět, až bude AutoNaČisto připravené pro reálné hledání.</h1>
+        <p>
+            E-mail {{ interest.email }} máme uložený. Pokud se bude pilot ověřovat ve vaší lokalitě,
+            ozveme se s dalšími informacemi.
+        </p>
+
+        <div class="pilot-thanks-next">
+            <strong>Co to znamená</strong>
+            <ul>
+                <li>Nejde o rezervaci ani placenou službu.</li>
+                <li>Pomáhá nám to ověřit zákaznický zájem vedle zájmu firem.</li>
+                <li>Čím víc relevantního zájmu bude v konkrétní lokalitě, tím dřív dává smysl pilot spustit.</li>
+            </ul>
+        </div>
+
+        <div class="hero__actions">
+            <a class="btn btn--primary" href="{{ url_for('routes.demo') }}">Vyzkoušet demo</a>
+            <a class="btn btn--ghost" href="/">Zpět na úvod</a>
+        </div>
+    </section>
+</main>
+
+{% include "partials/site-footer.html" %}
+{% endblock %}

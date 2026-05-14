@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/styles.css') }}">
+
+    <meta name="theme-color" content="#0b0f14">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/favicon-32.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
+
+
+    <title>{% block title %}AutoNaČisto{% endblock %}</title>
+    {% block head %}{% endblock %}
+
+    {% block head_extra %}{% endblock %}
+</head>
+<body class="{% block body_class %}app-scroll{% endblock %}">
+  <div class="app-shell">
+    {# Public pages render their own navigation. Authenticated navigation stays ready for future admin views. #}
+    {% if not hide_navbar|default(false) %}
+        {% if current_user.is_authenticated %}
+            {% set active_page = request.path.split('/')[1] %}
+
+            <link rel="stylesheet" href="{{ url_for('static', filename='styles/navbars/main.css') }}">
+            <script src="{{ url_for('static', filename='javascripts/navbars/navbars.js') }}" defer></script>
+
+            <div class="nav-progress" id="nav-progress" aria-hidden="true">
+                <div class="nav-progress__bar"></div>
+            </div>
+
+            {% include "navbars/main-nav.html" ignore missing %}
+            {% include "navbars/mobile-main-nav.html" ignore missing %}
+        {% else %}
+            {% include "navbars/access-navbar.html" ignore missing %}
+        {% endif %}
+{% endif %}
+    {# Page content. #}
+    <main class="app-main">
+  {% if not no_container|default(false) %}
+    <div class="main-container">
+  {% endif %}
+    {% block content %}{% endblock %}
+
+  {% if not no_container|default(false) %}
+    </div>
+  {% endif %}
+</main>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
+</script>
+  </div>
+</body>
+</html>

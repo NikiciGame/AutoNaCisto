@@ -1,0 +1,35 @@
+<footer class="consumer-footer">
+    <div class="consumer-footer__inner">
+        <div class="consumer-footer__brand">
+            <strong>AutoNaČisto</strong>
+            <p>Chytrý výběr čištění aut. Pilot pro zákazníky, myčky a detailing firmy v ČR.</p>
+        </div>
+
+        <nav class="consumer-footer__group" aria-label="Footer navigace">
+            <p>Projekt</p>
+            <a href="/">Pro zákazníky</a>
+            <a href="{{ url_for('operator_routes.main_page') }}">Pro firmy</a>
+            <a href="{{ url_for('about_project') }}">O projektu</a>
+            <a href="{{ url_for('privacy_policy') }}">Ochrana osobních údajů</a>
+        </nav>
+
+        <nav class="consumer-footer__group" aria-label="Demo odkazy">
+            <p>Demo</p>
+            <a href="{{ url_for('routes.demo') }}">Zákaznické demo</a>
+            <a href="{{ url_for('operator_routes.dashboard_demo') }}">Demo pro firmy</a>
+            <a href="{{ url_for('operator_routes.profile_setup') }}">Ukázkový profil</a>
+        </nav>
+
+        <nav class="consumer-footer__group" aria-label="Sociální sítě">
+            <p>Sociální sítě</p>
+            <a href="https://www.instagram.com/auto.nacisto/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.facebook.com/profile.php?id=61589723849720" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.tiktok.com/@auto_na_cisto" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </nav>
+    </div>
+
+    <div class="consumer-footer__bottom">
+        <span>© 2026 AutoNaČisto</span>
+        <span>Pilotní projekt. Nezávazné ověření zájmu, ne hotová rezervační platforma.</span>
+    </div>
+</footer>

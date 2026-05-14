@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% set no_container = true %}
+{% block title %}O projektu - AutoNaČisto{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/consumer/styles.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set consumer_nav_cta_label = "Mám zájem o pilot" %}
+{% set consumer_nav_cta_href = url_for('operator_routes.main_page') ~ "#pilot-form" %}
+{% include "navbars/consumer-navbar.html" %}
+
+<main class="about-page">
+    <section class="about-hero">
+        <div class="about-logo-mark">
+            <img src="{{ url_for('static', filename='images/autonacisto-logo-transparent.png') }}" alt="AutoNaČisto">
+        </div>
+        <p class="eyebrow">O projektu</p>
+        <h1>AutoNaČisto je portál pro jednodušší domluvu mezi zákazníkem a myčkami.</h1>
+        <p>
+            AutoNaČisto není jen další seznam všech myček v okolí. Má fungovat jako chytrý pomocník,
+            který zákazníkovi najde nejvíce vyhovující myčku a firmám pomůže dostat lépe připravené zákazníky.
+        </p>
+    </section>
+
+    <section class="about-story">
+        <article class="about-panel about-panel--story">
+            <p class="eyebrow">Proč to stavím</p>
+            <h2>Hledání čištění aut je zbytečně nepřehledné.</h2>
+            <p>
+                Chci si nechat vyčistit auto. Napíšu do Googlu “myčky v okolí” a vyjede mi dlouhý seznam.
+                Pak strávím čas listováním, čtením webů a obepisováním firem. Někdy zjistím, že vůbec
+                nedělají to, co potřebuji. V lepším případě mi napíšou, že v daný termín nemají volno
+                a nabídnou mi čas, který se mi vůbec nehodí.
+            </p>
+            <p>
+                Tohle je nepříjemné jak pro zákazníky, tak pro myčky a jejich zaměstnance. AutoNaČisto
+                má usnadnit práci oběma stranám: firmám pomoct najít potenciální zákazníky a ušetřit čas,
+                zákazníkům pomoct najít ideální firmu a ověřit si termín co nejrychleji.
+            </p>
+        </article>
+
+        <aside class="about-panel about-panel--status">
+            <p class="eyebrow">Aktuální stav</p>
+            <h2>Ještě to není hotová platforma.</h2>
+            <ul>
+                <li>Aktuálně hledám potenciální partnery, kteří by do toho šli se mnou.</li>
+                <li>Pokud se vám líbí firemní nebo zákaznické demo, můžete se nezávazně zapsat do pilotu.</li>
+                <li>Zajímá mě i feedback: co si o projektu myslíte, co byste v podobné platformě chtěli a jaké máte vlastní nápady.</li>
+            </ul>
+        </aside>
+    </section>
+
+    <section class="about-founder">
+        <article class="about-panel about-panel--founder">
+            <div class="about-founder__photo">
+                <img src="{{ url_for('static', filename='images/about-me.png') }}" alt="Nikolas Czerný, autor AutoNaČisto">
+            </div>
+            <div class="about-founder__content">
+                <p class="eyebrow">O mně</p>
+                <h2>Ahoj, jmenuji se Nikolas Czerný.</h2>
+                <p>
+                    Vyvíjím webové systémy. Kromě AutoNaČisto jsem vytvořil aplikaci IronYou
+                    a mnoho dalších webů. Baví mě stavět projekty, které řeší konkrétní problém
+                    a můžou lidem nebo firmám reálně ušetřit čas.
+                </p>
+                <p>
+                    Pokud vás zajímá více informací o mně, napište mi nebo navštivte můj osobní web
+                    <a href="https://nikolasczerny.cz" target="_blank" rel="noopener">nikolasczerny.cz</a>.
+                </p>
+            </div>
+        </article>
+    </section>
+
+    <section class="consumer-section about-values">
+        <div class="section-heading">
+            <p class="eyebrow">Co teď hledám</p>
+            <h2>Nejdřív chci ověřit, jestli o AutoNaČisto stojí obě strany.</h2>
+        </div>
+
+        <div class="grid grid--3">
+            <article class="card benefit-card">
+                <span class="badge badge--gold">01</span>
+                <h3>Firmy, které chtějí být u pilotu</h3>
+                <p>Myčky, detailing studia nebo firmy na čištění interiérů, které chtějí vyzkoušet nový zdroj poptávek.</p>
+            </article>
+
+            <article class="card benefit-card">
+                <span class="badge badge--gold">02</span>
+                <h3>Upřímný feedback</h3>
+                <p>Co dává smysl, co by vám chybělo a co by vám jako firmě nebo zákazníkovi opravdu pomohlo.</p>
+            </article>
+
+            <article class="card benefit-card">
+                <span class="badge badge--gold">03</span>
+                <h3>Reálný zájem zákazníků</h3>
+                <p>Jestli lidé chtějí radši popsat problém s autem a dostat doporučení, než sami procházet dlouhý seznam firem.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="about-cta">
+        <div>
+            <p class="eyebrow">Chcete být u ověření?</p>
+            <h2>Pokud máte myčku, detailing nebo čistíte interiéry, můžete se zapsat mezi první zájemce.</h2>
+            <p>
+                Přihlášení je nezávazné. Jakmile budeme ověřovat pilot ve vašem městě,
+                ozveme se s konkrétním návrhem. Budu rád i za zpětnou vazbu nebo vlastní nápady.
+            </p>
+        </div>
+        <div class="hero__actions">
+            <a class="btn btn--primary" href="{{ url_for('operator_routes.main_page') }}#pilot-form">Mám zájem o pilot</a>
+            <a class="btn btn--ghost" href="{{ url_for('routes.demo') }}">Vyzkoušet zákaznické demo</a>
+        </div>
+    </section>
+</main>
+
+{% include "partials/site-footer.html" %}
+{% endblock %}

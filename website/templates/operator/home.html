@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% set no_container = true %}
+{% block title %}AutoNaČisto - pilot pro firmy{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/consumer/styles.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set consumer_nav_cta_label = "Mám zájem o pilot" %}
+{% set consumer_nav_cta_href = "#pilot-form" %}
+{% set consumer_nav_demo_href = "/pro-firmy/chat-demo" %}
+{% include "navbars/consumer-navbar.html" %}
+
+<header class="consumer-hero business-hero">
+    <img class="consumer-hero__image" src="{{ url_for('static', filename='images/car-hero.png') }}" alt="">
+    <div class="consumer-hero__content">
+        <h2>PILOT PRO MYČKY A DETAILING V ČR</h2>
+        <h1>Získejte připravené poptávky na čištění aut ve vašem městě.</h1>
+        <p class="lead">
+            Zákazník už vyplní typ auta, problém, lokalitu, rozpočet a termín.
+            Vy dostanete konkrétní poptávku místo zpráv typu “kolik stojí čištění auta?”.
+        </p>
+        <div class="hero__actions">
+            <a class="btn btn--primary" href="#pilot-form">Mám zájem o pilot</a>
+            <a class="btn btn--ghost" href="/pro-firmy/chat-demo">Ukázat demo poptávky</a>
+        </div>
+    </div>
+</header>
+
+<section class="consumer-section business-lead-section" id="lead-preview">
+    <div class="section-heading">
+        <p class="eyebrow">Konkrétní lead, ne neurčitý dotaz</p>
+        <h2>Takhle má vypadat poptávka, kterou dostanete.</h2>
+        <p class="lead">
+            Cílem pilotu není poslat vám více šumu. Cílem je poslat poptávku, na kterou se dá rychle odpovědět.
+        </p>
+    </div>
+
+    <article class="pilot-lead-card">
+        <div class="pilot-lead-card__header">
+            <span class="badge badge--gold">Nová poptávka</span>
+            <strong>SUV · Praha 5 · tento týden · rozpočet 2 500-4 000 Kč</strong>
+        </div>
+
+        <div class="pilot-lead-card__body">
+            <div>
+                <span>Problém zákazníka</span>
+                <strong>Pes, zápach, chlupy a fleky na zadních sedačkách.</strong>
+            </div>
+            <div>
+                <span>Doporučená služba</span>
+                <strong>Interiér + tepování + ozon.</strong>
+            </div>
+            <div>
+                <span>Co už nemusíte zjišťovat</span>
+                <strong>Typ auta, lokalitu, termín, rozpočet ani hlavní problém.</strong>
+            </div>
+        </div>
+
+        <div class="pilot-lead-card__actions">
+            <a class="btn btn--primary" href="/pro-firmy/chat-demo">Projít demo poptávky</a>
+            <a class="btn btn--secondary" href="#pilot-form">Chci podobné poptávky</a>
+        </div>
+    </article>
+</section>
+
+<section class="consumer-section section--muted" id="pain">
+    <div class="section-heading">
+        <p class="eyebrow">Problém, který znáte</p>
+        <h2>Méně zjišťování. Rychlejší domluva.</h2>
+    </div>
+
+    <div class="grid grid--3">
+        <article class="card benefit-card">
+            <span class="badge badge--gold">01</span>
+            <h3>Neúplné dotazy stojí čas</h3>
+            <p>Zákazník se často zeptá jen na cenu. Vy pak musíte zjišťovat auto, stav, fleky, zápach, lokalitu a termín.</p>
+        </article>
+        <article class="card benefit-card">
+            <span class="badge badge--gold">02</span>
+            <h3>Ne každý dotaz je zakázka</h3>
+            <p>AutoNaČisto má oddělit lidi, kteří jen sondují cenu, od těch, kteří už mají konkrétní problém a chtějí termín.</p>
+        </article>
+        <article class="card benefit-card">
+            <span class="badge badge--gold">03</span>
+            <h3>Teď sbíráme první zájemce</h3>
+            <p>Nejde o garanci poptávek od prvního dne. Sbíráme firmy v ČR, se kterými ověříme, kde má pilot největší smysl.</p>
+        </article>
+    </div>
+</section>
+
+<section class="consumer-section" id="pilot">
+    <div class="section-heading">
+        <p class="eyebrow">Po odeslání zájmu</p>
+        <h2>Co se stane po formuláři.</h2>
+    </div>
+
+    <div class="pilot-grid">
+        <article class="pilot-panel">
+            <h3>1. Zařadíme vás podle města</h3>
+            <ul>
+                <li>Uložíme si váš kontakt, město a poznámku.</li>
+                <li>Podle toho poznáme, kde má smysl začít sbírat první zákaznické poptávky.</li>
+                <li>Nejde o placenou objednávku ani smlouvu.</li>
+            </ul>
+        </article>
+
+        <article class="pilot-panel pilot-panel--gold">
+            <h3>2. Ozveme se, až bude vaše lokalita dávat smysl</h3>
+            <ul>
+                <li>Pošleme vám konkrétní návrh, jak by pilot pro vaši firmu vypadal.</li>
+                <li>Ukážeme typ poptávek, které bychom pro vás chtěli ověřit.</li>
+                <li>Vy se až potom rozhodnete, jestli do toho chcete jít.</li>
+            </ul>
+        </article>
+    </div>
+</section>
+
+<section class="consumer-section section--muted" id="pilot-form">
+    <div class="pilot-form-shell">
+        <div class="pilot-form-copy">
+            <p class="eyebrow">Nezávazný zájem</p>
+            <h2>Chcete být mezi prvními firmami, které oslovím?</h2>
+            <p>
+                Vyplňte krátký formulář. Je to nezávazný seznam zájemců, ne 100% garantované zapojení hned zítra.
+                Jakmile budeme spouštět pilot ve vašem městě, ozveme se vám s konkrétním návrhem.
+            </p>
+        </div>
+
+        <form class="pilot-form" action="{{ url_for('operator_routes.pilot_signup') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            {% if pilot_error %}
+                <p class="pilot-form__error">{{ pilot_error }}</p>
+            {% endif %}
+
+            <label>
+                <span>Jméno nebo název firmy</span>
+                <input name="company_name" type="text" value="{{ form_data.company_name if form_data else '' }}" required>
+            </label>
+            <label>
+                <span>Město</span>
+                <input name="area" type="text" value="{{ form_data.area if form_data else '' }}" placeholder="Praha, Brno, Plzeň..." required>
+            </label>
+            <div class="pilot-form__row">
+                <label>
+                    <span>Telefon</span>
+                    <input name="phone" type="tel" value="{{ form_data.phone if form_data else '' }}" required>
+                </label>
+                <label>
+                    <span>E-mail</span>
+                    <input name="email" type="email" value="{{ form_data.email if form_data else '' }}" required>
+                </label>
+            </div>
+
+            <label>
+                <span>Poznámka</span>
+                <textarea name="note" rows="3" placeholder="Například jaké služby děláte, jaké zakázky chcete nejvíc nebo kdy máte volné kapacity.">{{ form_data.note if form_data else '' }}</textarea>
+            </label>
+
+            <label class="privacy-consent">
+                <input name="privacy_consent" type="checkbox" value="yes" required>
+                <span>
+                    Souhlasím se zpracováním kontaktních údajů a informací o firmě za účelem ověření zájmu
+                    o pilot AutoNaČisto a následného kontaktování. Souhlas můžu kdykoliv odvolat.
+                    Více v <a href="{{ url_for('privacy_policy') }}" target="_blank" rel="noopener">zásadách ochrany osobních údajů</a>.
+                </span>
+            </label>
+
+            <button class="btn btn--primary" type="submit">Odeslat nezávazný zájem</button>
+            <p class="pilot-form__note">Přihlášení se ukládá jako nezávazný zájem. Neznamená garanci okamžitých poptávek ani placenou smlouvu.</p>
+        </form>
+    </div>
+</section>
+
+{% include "partials/site-footer.html" %}
+{% endblock %}

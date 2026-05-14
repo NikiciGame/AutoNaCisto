@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% set no_container = true %}
+{% block title %}{{ company.name }} - AutoNaČisto{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/consumer/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/consumer/company-detail.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set consumer_nav_cta_label = "Ověřit termín" %}
+{% set consumer_nav_cta_href = "#reservation" %}
+{% include "navbars/consumer-navbar.html" %}
+
+<main class="company-detail-page company-detail-page--clean">
+    <div class="detail-clean-layout">
+        <aside class="detail-result-list" aria-label="Seznam výsledků">
+            <div class="detail-result-list__header">
+                <p class="eyebrow">Výsledky</p>
+                <h2>Seřazené firmy</h2>
+                <a href="{{ url_for('routes.demo') }}{% if query_string %}?{{ query_string }}&show_results=1{% endif %}">Zpět na výsledky</a>
+            </div>
+
+            <div class="detail-result-list__items">
+                {% for item in companies[:8] %}
+                    <a class="{% if item.id == company.id %}is-active{% endif %}" href="{{ url_for('routes.company_detail', company_id=item.id) }}{% if query_string %}?{{ query_string }}{% endif %}">
+                        <span>
+                            <strong>{{ "%02d"|format(loop.index) }} · {{ item.name }}</strong>
+                            <small>{{ item.location }} · {{ item.price_label }} · {{ item.availability_label }}</small>
+                        </span>
+                        <em>{{ item.score }}%</em>
+                    </a>
+                {% endfor %}
+            </div>
+        </aside>
+
+        <div class="detail-clean-content">
+    <section class="detail-clean-hero">
+        <div class="detail-clean-hero__grid">
+            <div class="detail-clean-copy">
+                <p class="eyebrow">{{ company.badge }}</p>
+                <h1>{{ company.name }}</h1>
+                <p class="lead">
+                    Doporučeno pro vaše zadání, protože firma pokrývá klíčové služby,
+                    odpovídá termínu a cenově dává smysl pro zvolený rozsah.
+                </p>
+
+                {% if filters.note %}
+                    <div class="customer-brief">
+                        <span>Vaše zadání</span>
+                        <strong>{{ filters.note }}</strong>
+                    </div>
+                {% endif %}
+
+                <div class="company-hero__actions" id="reservation">
+                    <a class="btn btn--primary" href="{{ url_for('routes.reservation', company_id=company.id) }}{% if query_string %}?{{ query_string }}{% endif %}">Ověřit termín</a>
+                    <a class="btn btn--secondary" href="{{ url_for('routes.demo') }}">Upravit zadání</a>
+                </div>
+            </div>
+
+            <aside class="detail-score-card" aria-label="Rychlý přehled firmy">
+                <div>
+                    <span>Shoda</span>
+                    <strong>{{ company.score }}%</strong>
+                </div>
+                <div>
+                    <span>Lokalita</span>
+                    <strong>{{ company.location }}</strong>
+                </div>
+                <div>
+                    <span>Cena od</span>
+                    <strong>{{ company.price_label }}</strong>
+                </div>
+                <div>
+                    <span>Dostupnost</span>
+                    <strong>{{ company.availability_label }}</strong>
+                </div>
+                <div>
+                    <span>Hodnocení</span>
+                    <strong>{{ company.rating }}/5</strong>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <section class="detail-clean-section">
+        <div class="detail-section-heading">
+            <p class="eyebrow">Proč právě tahle firma</p>
+            <h2>Konkrétní shoda se zadáním</h2>
+        </div>
+
+        <div class="reason-grid">
+            {% if company.reasons %}
+                {% for reason in company.reasons %}
+                    <article class="reason-card">
+                        <span>{{ "%02d"|format(loop.index) }}</span>
+                        <strong>{{ reason }}</strong>
+                        <p>Tohle je jeden z hlavních signálů, proč se firma dostala vysoko ve výsledcích.</p>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <article class="reason-card">
+                    <span>01</span>
+                    <strong>Dobrý poměr ceny, dostupnosti a hodnocení</strong>
+                    <p>Pro tohle zadání demo používá základní shodu podle ceny, termínu a ratingu.</p>
+                </article>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="detail-clean-section detail-two-column">
+        <div>
+            <div class="detail-section-heading">
+                <p class="eyebrow">Služby</p>
+                <h2>Co firma umí</h2>
+            </div>
+            <div class="company-tags detail-tags">
+                {% for service in company.services %}
+                    <span>{{ service }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div>
+            <div class="detail-section-heading">
+                <p class="eyebrow">Nejvhodnější pro</p>
+                <h2>Kdy dává smysl</h2>
+            </div>
+            <ul class="company-list detail-list">
+                {% for item in company.best_for %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+
+    <section class="detail-clean-section">
+        <div class="detail-section-heading">
+            <p class="eyebrow">Orientační ceník</p>
+            <h2>Cena podle rozsahu</h2>
+            <p>Finální cena se potvrzuje podle velikosti auta a skutečného stavu interiéru.</p>
+        </div>
+
+        <div class="price-menu">
+            {% for item in company.price_menu %}
+                <div class="price-menu__item">
+                    <span>{{ item.name }}</span>
+                    <strong>{{ item.price }}</strong>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="detail-clean-section detail-booking-strip">
+        <div>
+            <p class="eyebrow">Další krok</p>
+            <h2>Pošlete poptávku k ověření termínu</h2>
+            <p>V pilotu se dostupnost neslibuje automaticky. Firma nebo AutoNaČisto by ji potvrdili ručně.</p>
+        </div>
+        <a class="btn btn--primary" href="{{ url_for('routes.reservation', company_id=company.id) }}{% if query_string %}?{{ query_string }}{% endif %}">Ověřit termín</a>
+    </section>
+
+    <section class="detail-clean-section">
+        <div class="detail-section-heading">
+            <p class="eyebrow">Další možnosti</p>
+            <h2>Podobné firmy ve výsledcích</h2>
+        </div>
+
+        <div class="similar-companies">
+            {% for item in companies[:4] %}
+                {% if item.id != company.id %}
+                    <a href="{{ url_for('routes.company_detail', company_id=item.id) }}{% if query_string %}?{{ query_string }}{% endif %}">
+                        <strong>{{ item.name }}</strong>
+                        <span>{{ item.location }} · {{ item.price_label }} · {{ item.availability_label }}</span>
+                    </a>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+        </div>
+    </div>
+</main>
+{% endblock %}

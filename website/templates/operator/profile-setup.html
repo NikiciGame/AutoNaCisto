@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% set no_container = true %}
+{% block title %}Vytvořit firemní profil - AutoNaČisto{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/consumer/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/operator/profile-setup.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set consumer_nav_demo_href = "/pro-firmy/chat-demo" %}
+{% set consumer_nav_cta_label = "Mám zájem o pilot" %}
+{% set consumer_nav_cta_href = url_for('operator_routes.main_page') ~ "#pilot-form" %}
+{% include "navbars/consumer-navbar.html" %}
+
+<main class="profile-demo-page">
+    <section class="profile-demo-hero">
+        <p class="eyebrow">Firemní demo</p>
+        <h1>Vytvořte si ukázkový profil firmy.</h1>
+        <p>
+            Vyplňte pár údajů a uvidíte, jak by vás AutoNaČisto mohlo ukázat zákazníkům.
+            Potom si projdete ukázkovou poptávku, kterou by podobný profil mohl dostat.
+        </p>
+    </section>
+
+    <section class="profile-builder">
+        <form class="profile-form" id="profile-form">
+            <div class="profile-form__section">
+                <h2>Základ</h2>
+                <label>
+                    <span>Název firmy</span>
+                    <input data-sync="companyName" type="text" value="Crystal Wash Praha" required>
+                </label>
+                <label>
+                    <span>Krátký popis</span>
+                    <textarea data-sync="description" rows="3" required>Ruční mytí a čištění interiéru pro auta, která potřebují rychle vypadat zase reprezentativně.</textarea>
+                </label>
+                <label>
+                    <span>Lokalita</span>
+                    <input data-sync="location" type="text" value="Praha 5" required>
+                </label>
+                <label>
+                    <span>Kontakt</span>
+                    <input data-sync="contact" type="text" value="+420 777 123 456 · info@crystalwash.cz" required>
+                </label>
+                <label>
+                    <span>Dostupnost / otevírací hodiny</span>
+                    <input data-sync="availability" type="text" value="Po-Pá 8:00-18:00 · tento týden" required>
+                </label>
+            </div>
+
+            <div class="profile-form__section">
+                <h2>Služby</h2>
+                <div class="option-grid" data-group="services">
+                    {% for item in ["Rychlé mytí", "Ruční mytí", "Čištění interiéru", "Vysátí interiéru", "Tepování", "Čištění sedaček", "Ozon / odstranění zápachu", "Detailing", "Leštění laku", "Ochrana laku", "Keramická ochrana", "Čištění disků", "Mobilní služba"] %}
+                        <label class="choice-pill">
+                            <input type="checkbox" value="{{ item }}" {% if item in ["Ruční mytí", "Čištění interiéru", "Tepování", "Ozon / odstranění zápachu", "Detailing"] %}checked{% endif %}>
+                            <span>{{ item }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="profile-form__section">
+                <h2>Specializace</h2>
+                <div class="option-grid" data-group="specializations">
+                    {% for item in ["Nově koupené ojeté auto", "Běžně špinavé auto", "Hodně špinavé auto", "Fleky na sedačkách", "Zápach / kouř", "Pes / chlupy", "Děti / drobky / fleky", "Větší auta", "Rychlé mytí dnes", "Prémiový detailing", "Ochrana laku", "Nízký rozpočet"] %}
+                        <label class="choice-pill">
+                            <input type="checkbox" value="{{ item }}" {% if item in ["Nově koupené ojeté auto", "Fleky na sedačkách", "Zápach / kouř", "Pes / chlupy", "Větší auta"] %}checked{% endif %}>
+                            <span>{{ item }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="profile-form__section">
+                <h2>Auta a příplatky</h2>
+                <div class="option-grid" data-group="cars">
+                    {% for item in ["Malé auto", "Sedan", "Kombi", "SUV", "Dodávka", "Luxusní auta", "Firemní flotily"] %}
+                        <label class="choice-pill">
+                            <input type="checkbox" value="{{ item }}" {% if item in ["Malé auto", "Sedan", "Kombi", "SUV"] %}checked{% endif %}>
+                            <span>{{ item }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+
+                <label>
+                    <span>Příplatek za větší auta</span>
+                    <select data-sync="surcharge">
+                        <option>Ne</option>
+                        <option selected>Ano, SUV +15 %</option>
+                        <option>Ano, dodávka +30 %</option>
+                        <option>Větší auta naceňujeme individuálně</option>
+                        <option>Vlastní domluva podle stavu auta</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="profile-form__section">
+                <h2>Ceník</h2>
+                <div class="price-grid">
+                    <label>
+                        <span>Rychlé mytí od</span>
+                        <input data-price="Rychlé mytí" type="number" min="0" value="890">
+                    </label>
+                    <label>
+                        <span>Čištění interiéru od</span>
+                        <input data-price="Čištění interiéru" type="number" min="0" value="1500">
+                    </label>
+                    <label>
+                        <span>Tepování od</span>
+                        <input data-price="Tepování" type="number" min="0" value="2200">
+                    </label>
+                    <label>
+                        <span>Kompletní čištění od</span>
+                        <input data-price="Kompletní čištění" type="number" min="0" value="2900">
+                    </label>
+                    <label>
+                        <span>Detailing od</span>
+                        <input data-price="Detailing" type="number" min="0" value="3900">
+                    </label>
+                    <label>
+                        <span>Ochrana laku od</span>
+                        <input data-price="Ochrana laku" type="number" min="0" value="4500">
+                    </label>
+                </div>
+                <label class="choice-line">
+                    <input data-sync="priceNote" type="checkbox" checked>
+                    <span>Ceny jsou orientační a záleží na stavu auta</span>
+                </label>
+            </div>
+
+            <div class="profile-form__section">
+                <h2>Další krok</h2>
+                <label class="choice-line">
+                    <input data-sync="pilot" type="checkbox" checked required>
+                    <span>Chci vidět, jak by vypadala poptávka pro podobný profil</span>
+                </label>
+                <button class="btn btn--primary" type="submit">Připravit ukázkový profil</button>
+            </div>
+        </form>
+
+        <aside class="profile-preview" aria-label="Náhled firemního profilu">
+            <div class="profile-preview__status">Jak vás uvidí zákazník</div>
+            <article class="operator-profile-card">
+                <header>
+                    <span class="badge badge--gold">Profil firmy</span>
+                    <h2 data-preview="companyName">Crystal Wash Praha</h2>
+                    <p data-preview="description">Ruční mytí a čištění interiéru pro auta, která potřebují rychle vypadat zase reprezentativně.</p>
+                    <div class="operator-profile-meta">
+                        <span data-preview="location">Praha 5</span>
+                        <span data-preview="priceFrom">od 890 Kč</span>
+                        <span data-preview="availability">Po-Pá 8:00-18:00 · tento týden</span>
+                    </div>
+                </header>
+
+                <section>
+                    <h3>Služby</h3>
+                    <div class="preview-tags" data-preview="services"></div>
+                </section>
+
+                <section>
+                    <h3>Nejvhodnější pro</h3>
+                    <div class="preview-tags" data-preview="specializations"></div>
+                </section>
+
+                <section>
+                    <h3>Typy aut / preference</h3>
+                    <div class="preview-tags" data-preview="cars"></div>
+                    <p class="profile-note" data-preview="surcharge">Ano, SUV +15 %</p>
+                </section>
+
+                <section>
+                    <h3>Ceník</h3>
+                    <div class="preview-price-list" data-preview="prices"></div>
+                    <p class="profile-note" data-preview="priceNote">Ceny jsou orientační a záleží na stavu auta.</p>
+                </section>
+
+                <footer>
+                    <a class="btn btn--secondary" href="{{ url_for('operator_routes.dashboard_demo') }}">Pokračovat na ukázku poptávky</a>
+                </footer>
+            </article>
+        </aside>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='javascripts/operator/profile-setup.js') }}"></script>
+{% endblock %}

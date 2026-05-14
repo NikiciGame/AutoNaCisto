@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% set no_container = true %}
+{% block title %}AutoNaČisto - najděte vhodné čištění auta{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/consumer/styles.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set consumer_nav_cta_label = "Chci vědět o spuštění" %}
+{% set consumer_nav_cta_href = "#customer-interest" %}
+{% include "navbars/consumer-navbar.html" %}
+
+<header class="consumer-hero">
+    <img class="consumer-hero__image" src="{{ url_for('static', filename='images/car-hero.png') }}" alt="">
+    <div class="consumer-hero__content">
+        <h2>AUTONAČISTO</h2>
+        <h1>Najděte vhodné čištění auta podle stavu, ceny a termínu.</h1>
+        <p class="lead">
+            Popíšete, co s autem řešíte. AutoNaČisto vám ukáže myčky a detailing firmy,
+            které se nejvíc hodí pro konkrétní problém, rozpočet a lokalitu.
+        </p>
+        <div class="hero__actions">
+            <a class="btn btn--primary" href="{{ url_for('routes.demo') }}">Vyzkoušet demo</a>
+            <a class="btn btn--ghost" href="#customer-interest">Chci vědět o spuštění</a>
+        </div>
+    </div>
+</header>
+
+<section class="consumer-section" id="for-who">
+    <div class="section-heading">
+        <p class="eyebrow">Pro zákazníky</p>
+        <h2>Když nechcete obvolávat myčky a hádat, kdo se hodí právě pro vaše auto.</h2>
+        <p class="lead">
+            Projekt je zatím v pilotní fázi. Demo ukazuje, jak by mohlo fungovat doporučení firmy
+            podle problému, auta, termínu, lokality a rozpočtu.
+        </p>
+    </div>
+
+    <div class="grid grid--3">
+        <article class="card benefit-card">
+            <span class="badge badge--gold">01</span>
+            <h3>Popíšete problém</h3>
+            <p>Třeba zápach po psovi, fleky na sedačkách, špinavý interiér po koupi ojetiny nebo jen rychlé mytí.</p>
+        </article>
+
+        <article class="card benefit-card">
+            <span class="badge badge--gold">02</span>
+            <h3>Dostanete vhodné možnosti</h3>
+            <p>Ne jen nejbližší firmy na mapě, ale doporučení podle toho, co opravdu potřebujete vyřešit.</p>
+        </article>
+
+        <article class="card benefit-card">
+            <span class="badge badge--gold">03</span>
+            <h3>Ověříte termín</h3>
+            <p>V první verzi nejde o pevnou rezervaci. Firma nebo AutoNaČisto by dostupnost potvrdili ručně.</p>
+        </article>
+    </div>
+</section>
+
+<section class="consumer-section section--muted" id="how-it-work">
+    <div class="section-heading">
+        <p class="eyebrow">Jak to funguje</p>
+        <h2>Tři kroky bez dlouhého hledání.</h2>
+    </div>
+
+    <div class="steps">
+        <article class="one-card">
+            <div class="header-card">
+                <span>1.</span>
+                <span>Zadáte, co s autem řešíte</span>
+            </div>
+            <div class="card-content">
+                <p>
+                    Například: “Koupil jsem ojeté SUV, interiér smrdí po psovi,
+                    jsou tam fleky a chci to vyřešit tento týden.”
+                </p>
+            </div>
+        </article>
+
+        <article class="one-card">
+            <div class="header-card">
+                <span>2.</span>
+                <span>AutoNaČisto porovná demo firmy</span>
+            </div>
+            <div class="card-content">
+                <p>
+                    Demo logika zohlední služby, cenu, dostupnost, typ auta,
+                    lokalitu a důvod, proč by firma měla sedět.
+                </p>
+            </div>
+        </article>
+
+        <article class="one-card">
+            <div class="header-card">
+                <span>3.</span>
+                <span>Vyberete firmu a ověříte termín</span>
+            </div>
+            <div class="card-content">
+                <p>
+                    Uvidíte doporučené firmy, důvody doporučení a můžete poslat
+                    jednoduchou poptávku na ověření termínu.
+                </p>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section class="consumer-section" id="customer-interest">
+    <div class="pilot-form-shell customer-interest-shell">
+        <div class="pilot-form-copy">
+            <p class="eyebrow">Zákaznický seznam zájemců</p>
+            <h2>Chcete vědět, až AutoNaČisto spustíme pro reálné hledání?</h2>
+            <p>
+                Nechte nám e-mail. Pomůže nám to ověřit, jestli o podobný způsob hledání
+                čištění auta stojí i zákazníci, nejen myčky a detailing firmy.
+            </p>
+        </div>
+
+        <form class="pilot-form" action="{{ url_for('routes.customer_interest') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="source" value="landing">
+
+            {% if customer_interest_error %}
+                <p class="pilot-form__error">{{ customer_interest_error }}</p>
+            {% endif %}
+
+            <label>
+                <span>E-mail</span>
+                <input name="email" type="email" value="{{ form_data.email if form_data else '' }}" required>
+            </label>
+            <label>
+                <span>Město / oblast</span>
+                <input name="city" type="text" value="{{ form_data.city if form_data else '' }}" placeholder="Praha, Brno, Plzeň...">
+            </label>
+            <label>
+                <span>Co byste nejčastěji řešili?</span>
+                <textarea name="note" rows="3" placeholder="Například zápach, ojeté auto, tepování, detailing nebo rychlé mytí.">{{ form_data.note if form_data else '' }}</textarea>
+            </label>
+
+            <label class="privacy-consent">
+                <input name="privacy_consent" type="checkbox" value="yes" required>
+                <span>
+                    Souhlasím se zpracováním e-mailu, města a poznámky za účelem ověření zájmu o pilot
+                    AutoNaČisto a případného kontaktování ohledně spuštění. Souhlas můžu kdykoliv odvolat.
+                    Více v <a href="{{ url_for('privacy_policy') }}" target="_blank" rel="noopener">zásadách ochrany osobních údajů</a>.
+                </span>
+            </label>
+
+            <button class="btn btn--primary" type="submit">Chci vědět o spuštění</button>
+            <p class="pilot-form__note">Jde jen o nezávazný zájem. Žádná rezervace ani placená služba.</p>
+        </form>
+    </div>
+</section>
+
+<section class="consumer-section demo-cta" id="try-demo">
+    <div class="demo-cta__content">
+        <p class="eyebrow">Ukázková verze</p>
+        <h2>Chcete si AutoNaČisto vyzkoušet?</h2>
+        <p>
+            Spusťte demo průchodu: zadání požadavku, doporučení firem,
+            detail firmy a ověření termínu.
+        </p>
+        <a class="btn btn--primary" href="{{ url_for('routes.demo') }}">Spustit demo</a>
+    </div>
+</section>
+
+{% include "partials/site-footer.html" %}
+{% endblock %}

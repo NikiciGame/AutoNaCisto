@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% set no_container = true %}
+{% block title %}Ověřit termín - {{ company.name }}{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/consumer/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/consumer/company-detail.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set consumer_nav_cta_label = "Zpět na demo" %}
+{% set consumer_nav_cta_href = url_for('routes.demo') %}
+{% include "navbars/consumer-navbar.html" %}
+
+<main class="company-detail-page">
+    <section class="reservation-demo-shell reservation-request-shell">
+        <article class="reservation-card reservation-demo-intro">
+            <p class="eyebrow">Pilotní poptávka</p>
+            <h1>Ověřit termín u {{ company.name }}</h1>
+            <p>
+                Tohle není pevná rezervace. V pilotu by se poptávka poslala firmě nebo AutoNaČisto
+                a dostupnost by se potvrdila ručně.
+            </p>
+
+            <div class="reservation-summary">
+                <div>
+                    <span>Firma</span>
+                    <strong>{{ company.name }}</strong>
+                </div>
+                <div>
+                    <span>Lokalita</span>
+                    <strong>{{ company.location }}</strong>
+                </div>
+                <div>
+                    <span>Cena</span>
+                    <strong>{{ company.price_label }}</strong>
+                </div>
+            </div>
+
+            <div class="request-brief">
+                <span>Zadání z výběru</span>
+                <strong>
+                    {{ filters.need_type or "Vybrané čištění auta" }}
+                    {% if filters.car_type %} · {{ filters.car_type }}{% endif %}
+                    {% if filters.dirt_level %} · {{ filters.dirt_level }}{% endif %}
+                    {% if filters.deadline %} · {{ filters.deadline }}{% endif %}
+                    {% if filters.budget %} · {{ filters.budget }}{% endif %}
+                </strong>
+                {% if filters.note %}
+                    <p>{{ filters.note }}</p>
+                {% endif %}
+            </div>
+        </article>
+
+        <article class="reservation-card">
+            <p class="eyebrow">Krátký formulář</p>
+            <h2>Co má firma ověřit?</h2>
+
+            <form
+                class="reservation-form reservation-request-form"
+                action="{{ url_for('routes.customer_interest') }}"
+                method="post"
+                data-company-name="{{ company.name }}"
+            >
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="source" value="reservation-request">
+                <input type="hidden" name="city" value="{{ filters.location or company.location }}">
+                <input type="hidden" name="note" value="">
+
+                <label>
+                    <span>Jméno</span>
+                    <input name="customer_name" type="text" placeholder="Jan Novák" required>
+                </label>
+
+                <div class="reservation-form__row">
+                    <label>
+                        <span>E-mail</span>
+                        <input name="email" type="email" placeholder="jan@email.cz" required>
+                    </label>
+                    <label>
+                        <span>Telefon</span>
+                        <input name="phone" type="tel" placeholder="+420 777 123 456">
+                    </label>
+                </div>
+
+                <div class="reservation-form__row">
+                    <label>
+                        <span>Preferovaný termín</span>
+                        <select name="preferred_term" required>
+                            <option value="Dnes">Dnes</option>
+                            <option value="Zítra">Zítra</option>
+                            <option value="Tento týden" selected>Tento týden</option>
+                            <option value="Příští týden">Příští týden</option>
+                            <option value="Nespěchá">Nespěchá</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Služba</span>
+                        <select name="service" required>
+                            {% for item in company.price_menu %}
+                                <option value="{{ item.name }}">{{ item.name }} · {{ item.price }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                </div>
+
+                <label>
+                    <span>Poznámka pro firmu</span>
+                    <textarea name="customer_note" rows="4" placeholder="Například: auto je po koupi, interiér zapáchá po psovi, zadní sedačky jsou flekaté.">{{ filters.note }}</textarea>
+                </label>
+
+                <label class="privacy-consent">
+                    <input name="privacy_consent" type="checkbox" value="yes" required>
+                    <span>
+                        Souhlasím se zpracováním kontaktních údajů a popisu poptávky za účelem ověření termínu
+                        v pilotní verzi AutoNaČisto. Souhlas můžu kdykoliv odvolat.
+                        Více v <a href="{{ url_for('privacy_policy') }}" target="_blank" rel="noopener">zásadách ochrany osobních údajů</a>.
+                    </span>
+                </label>
+
+                <button class="btn btn--primary" type="submit">Odeslat poptávku k ověření</button>
+                <p class="pilot-form__note">V pilotní verzi firma potvrdí dostupnost ručně.</p>
+            </form>
+        </article>
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='javascripts/reservation-demo.js') }}"></script>
+{% endblock %}

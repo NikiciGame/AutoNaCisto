@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% set no_container = true %}
+{% block title %}Demo poptávky - AutoNaČisto{% endblock %}
+
+{% block head_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/operator/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+{% set consumer_nav_demo_href = url_for('operator_routes.dashboard_demo') %}
+<main class="business-dashboard-page">
+    <nav class="business-dashboard-nav" aria-label="Firemní demo navigace">
+        <a class="business-dashboard-nav__brand" href="{{ url_for('operator_routes.main_page') }}">
+            <img src="{{ url_for('static', filename='images/autonacisto-logo-nav.png') }}" alt="" aria-hidden="true">
+            <span>AutoNaČisto</span>
+            <small>Firemní pilot</small>
+        </a>
+
+        <div class="business-dashboard-nav__links">
+            <a class="is-active" href="#">Ukázka poptávky</a>
+            <a href="{{ url_for('operator_routes.profile_setup') }}">Profil firmy</a>
+            <a href="{{ url_for('operator_routes.main_page') }}#pilot-form">Zájem o pilot</a>
+        </div>
+
+        <div class="business-dashboard-nav__actions">
+            <a class="btn btn--primary" href="{{ url_for('operator_routes.main_page') }}#pilot-form">Mám zájem o pilot</a>
+        </div>
+    </nav>
+
+    <section class="dashboard-shell">
+        <div class="dashboard-heading">
+            <p class="eyebrow">Demo moment</p>
+            <h1>Jedna poptávka. Jasné zadání. Rychlá odpověď.</h1>
+            <p>
+                Tohle je hlavní hodnota AutoNaČisto pro firmy: zákazník nepíše neurčitý dotaz,
+                ale přichází se stavem auta, rozpočtem, lokalitou a termínem.
+            </p>
+        </div>
+
+        <section class="dashboard-grid dashboard-grid--demo">
+            <div class="dashboard-main">
+                <article class="dashboard-card request-card">
+                    <div class="request-card__top">
+                        <span class="badge badge--gold">Nová připravená poptávka</span>
+                        <span class="request-card__time">před 4 minutami</span>
+                    </div>
+
+                    <h2>Interiér + tepování + ozon</h2>
+
+                    <div class="request-compact-grid">
+                        <div>
+                            <span>Auto</span>
+                            <strong>SUV</strong>
+                        </div>
+                        <div>
+                            <span>Lokalita</span>
+                            <strong>Praha 5</strong>
+                        </div>
+                        <div>
+                            <span>Termín</span>
+                            <strong>Tento týden</strong>
+                        </div>
+                        <div>
+                            <span>Rozpočet</span>
+                            <strong>2 500-4 000 Kč</strong>
+                        </div>
+                    </div>
+
+                    <p class="request-note">
+                        Dobrý den, koupil jsem ojeté SUV. Interiér smrdí po psovi, jsou tam chlupy
+                        a fleky na zadních sedačkách. Ideálně tento týden v okolí Prahy 5.
+                    </p>
+
+                    <div class="request-match">
+                        <strong>Proč vám ji AutoNaČisto posílá</strong>
+                        <ul>
+                            <li>Děláte čištění interiéru, tepování a odstranění zápachu.</li>
+                            <li>Jste v požadované lokalitě nebo jejím okolí.</li>
+                            <li>Orientační cena sedí do rozpočtu zákazníka.</li>
+                        </ul>
+                    </div>
+
+                    <div class="request-actions">
+                        <button class="btn btn--primary" data-demo-start type="button">Přijmout a otevřít chat</button>
+                        <a class="btn btn--ghost" href="{{ url_for('operator_routes.main_page') }}#pilot-form">Chci podobné poptávky</a>
+                    </div>
+                </article>
+            </div>
+
+            <aside class="dashboard-side">
+                <article class="dashboard-card request-summary">
+                    <p class="eyebrow">Shrnutí AutoNaČisto</p>
+                    <div class="summary-row">
+                        <span>Problém</span>
+                        <strong>Pes, zápach, chlupy, fleky</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Doporučená služba</span>
+                        <strong>Interiér + tepování + ozon</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Bezpečná cena</span>
+                        <strong>2 900-3 600 Kč</strong>
+                    </div>
+                </article>
+
+                <article class="dashboard-card calendar-card">
+                    <div class="section-title-row">
+                        <div>
+                            <p class="eyebrow">Nabízené termíny</p>
+                            <h2>Tento týden</h2>
+                        </div>
+                    </div>
+                    <div class="calendar-list">
+                        <button type="button">Středa 16:00</button>
+                        <button type="button">Pátek 10:00</button>
+                    </div>
+                </article>
+            </aside>
+        </section>
+    </section>
+
+    <aside class="bot-chat-panel" aria-live="polite" aria-label="Konverzace se zákazníkem">
+        <div class="bot-chat-panel__header">
+            <div>
+                <span>Konverzace k poptávce</span>
+                <strong>Zákazník · AutoNaČisto · firma</strong>
+            </div>
+            <button class="bot-chat-close" type="button" aria-label="Zavřít chat">×</button>
+        </div>
+
+        <div class="bot-chat-messages"></div>
+
+        <div class="bot-chat-actions">
+            <button type="button" data-demo-step="send-reply">Odeslat doporučenou odpověď</button>
+            <button type="button" data-demo-step="confirm">Potvrdit termín</button>
+        </div>
+    </aside>
+</main>
+
+<script src="{{ url_for('static', filename='javascripts/operator/dashboard-demo.js') }}"></script>
+{% endblock %}
